@@ -1,33 +1,39 @@
-﻿# BitÃ¡cora de rescate â€” DJ Sonido y Luces
+﻿# Bitácora de rescate — DJ Sonido y Luces
 
-> Escribe al menos 15 palabras por misiÃ³n, con tus palabras y con datos de tu app
-> (tu entidad, tus campos, lo que viste). Menciona algo de tu dominio: `equipos`,
-> `marca`, `precio` o `tipo`. Las lÃ­neas que empiezan con ">" no cuentan.
+> En cada misión se registran las actividades realizadas, las soluciones implementadas y los resultados obtenidos durante las pruebas de la aplicación.
 
-## Misión 1
+### Misión 1
 
-En DJ Sonido y Luces correg? la distribuci?n de las tarjetas de equipos. Cambi? flexDirection de column a row para organizar el avatar, la marca, el precio y la estrella de favoritos en una sola fila horizontal. Verifiqu? tambi?n el espacio disponible y la inicial centrada.
-## Misión 2
+En la aplicación DJ Sonido y Luces corregí la distribución de las tarjetas de equipos para mejorar su presentación visual. Cambié la propiedad `flexDirection` de `column` a `row`, logrando organizar horizontalmente el avatar, la marca, el precio y la estrella de favoritos. También verifiqué que los elementos aprovecharan correctamente el espacio disponible y que la inicial del equipo permaneciera centrada.
 
-En DJ Sonido y Luces correg? el buscador del cat?logo de equipos. Agregu? onChangeText para actualizar el estado busqueda mientras escribo. Tambi?n verifiqu? que FlatList utilice el identificador ?nico de cada equipo mediante keyExtractor.
-## Misión 3
+### Misión 2
 
-En DJ Sonido y Luces correg? la navegaci?n desde la lista de equipos hacia el detalle. Unifiqu? el nombre de la ruta Detalle con sus tipos y su registro en el navegador. Tambi?n comprob? que la pesta?a Panel del jugador est? disponible y que TypeScript no presente errores.
-## Misión 4
+Corregí el funcionamiento del buscador del catálogo de equipos, incorporando `onChangeText` para actualizar el estado de búsqueda a medida que escribo. Además, revisé la configuración de `FlatList` y comprobé que cada equipo fuera identificado mediante su identificador único con `keyExtractor`. Con estos ajustes, la búsqueda y la presentación de los registros funcionan correctamente.
 
-En DJ Sonido y Luces corregi la actualizacion reactiva de los favoritos de los equipos mediante selectores de Zustand. La estrella refleja los cambios inmediatamente y al retirar un favorito se conservan los demas sin modificar directamente el arreglo.
-## Misión 5
+### Misión 3
 
-En DJ Sonido y Luces corregi la consulta de detalle utilizando una queryKey diferente para cada ID de equipo. Tambien verifique la invalidacion de la lista despues de crear registros, el manejo de errores y la carga de dos detalles distintos desde la API.
-## Misión 6
+Solucioné los problemas de navegación entre el listado de equipos y la pantalla de detalle. Para ello, unifiqué el nombre de la ruta `Detalle` en los tipos de navegación y en su registro dentro del navegador. También comprobé que la pestaña Panel del jugador estuviera disponible y verifiqué que TypeScript no presentara errores.
 
-En DJ Sonido y Luces corregi la validacion del formulario utilizando Zod y React Hook Form. El campo precio ahora convierte correctamente el texto en numero. Cree desde la aplicacion una Barra de sonido marca JVC, precio 10000, categoria sonido, y la API confirmo su creacion con respuesta 201.
-## Misión 7
+### Misión 4
 
-En DJ Sonido y Luces elimine la limpieza automatica de favoritos que se ejecutaba al iniciar App.tsx. Zustand conserva los identificadores mediante persist y AsyncStorage. Marque dos equipos como favoritos, recargue la aplicacion con F5 y comprob? que ambos continuaron guardados.
-## Misión 8
+Mejoré la actualización de los equipos favoritos mediante selectores reactivos de Zustand. Ahora, la estrella refleja inmediatamente los cambios realizados al agregar o retirar un equipo de favoritos. También corregí la eliminación para que únicamente se retire el equipo seleccionado, conservando los demás registros sin modificar directamente el arreglo original.
 
-Se corrigi? la renovaci?n de sesi?n guardando los nuevos tokens con saveTokens despu?s de refrescar. Se comprob? que, al caducar el access token, la API respondi? 401, ejecut? POST /auth/refresh con respuesta 200 y reintent? GET /equipos correctamente con respuesta 200, sin cerrar la sesi?n.
-## Misión 9
+### Misión 5
 
-Se fortaleci? la aplicaci?n DJ Sonido y Luces configurando tres reintentos autom?ticos con TanStack Query. Durante el ataque de la API hostil se consultaron equipos, marcas y detalles, se renovaron los tokens y se recuperaron errores 500 autom?ticamente, manteniendo disponible la informaci?n del inventario sin intervenci?n manual.
+Corregí la consulta de los detalles de los equipos utilizando una `queryKey` independiente para cada identificador. También verifiqué la actualización de la lista después de crear nuevos registros, el manejo de errores y la consulta de dos equipos diferentes desde la API. Con estos cambios, cada detalle se obtiene de acuerdo con el ID correspondiente y se evita mezclar la información de los equipos.
+
+### Misión 6
+
+Ajusté la validación del formulario de equipos utilizando Zod y React Hook Form. Corregí la conversión del campo precio para que el valor ingresado como texto se procese correctamente como número. Como prueba de funcionamiento, registré una barra de sonido marca JVC, con un precio de 10.000 y categoría sonido. La API confirmó que el registro se creó correctamente mediante una respuesta 201.
+
+### Misión 7
+
+Corregí el comportamiento de los favoritos al iniciar la aplicación, eliminando la limpieza automática que se ejecutaba desde `App.tsx`. Conservé la persistencia de Zustand mediante `persist` y AsyncStorage para mantener guardados los identificadores de los equipos favoritos. Para comprobar su funcionamiento, seleccioné dos equipos, recargué la aplicación con F5 y verifiqué que ambos continuaran almacenados.
+
+### Misión 8
+
+Solucioné el proceso de renovación de sesión para garantizar que los nuevos tokens se guardaran correctamente mediante `saveTokens`. Durante las pruebas comprobé que, al expirar el token de acceso, la API respondía con el código 401, ejecutaba `POST /auth/refresh` con respuesta 200 y posteriormente repetía la solicitud `GET /equipos`, que también finalizaba con respuesta 200. De esta manera, la sesión se mantuvo activa sin necesidad de iniciar sesión nuevamente.
+
+### Misión 9
+
+Fortalecí el funcionamiento de DJ Sonido y Luces frente a los errores de la API, configurando tres reintentos automáticos mediante TanStack Query. Durante las pruebas con la API hostil verifiqué las consultas de equipos, marcas y detalles, la renovación de los tokens y la recuperación ante respuestas de error 500. Gracias a estos ajustes, la aplicación pudo recuperar las solicitudes fallidas y mantener disponible la información del inventario.
